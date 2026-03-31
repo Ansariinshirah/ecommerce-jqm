@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gadgets Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery Mobile -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div data-role="page" id="login">
+
+    <div data-role="header">
+        <h1>Login</h1>
+    </div>
+
+    <div class="ui-content">
+        <h2 style="text-align:center;">Welcome </h2>
+
+        <label>Username:</label>
+        <input type="text" id="username">
+
+        <label>Password:</label>
+        <input type="password" id="password">
+
+        <button onclick="loginUser()" class="ui-btn ui-btn-b">Login</button>
+
+        <p id="error-msg"></p>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div data-role="page" id="home">
+
+    <div data-role="header">
+        <h1>Gadgets Shop</h1>
+    </div>
+
+    <div class="ui-content">
+
+        <!-- WATCH -->
+        <div class="product-card">
+            <img src="images/watch.jpg">
+            <h3>Smart Watch</h3>
+            <p>₹1999</p>
+            <a href="#details" class="ui-btn ui-btn-b"
+               onclick="setProduct('Smart Watch',1999,'images/watch.jpg')">
+               View
+            </a>
+        </div>
+
+        <!-- HEADPHONES -->
+        <div class="product-card">
+            <img src="images/headphones.jpg">
+            <h3>Headphones</h3>
+            <p>₹999</p>
+            <a href="#details" class="ui-btn ui-btn-b"
+               onclick="setProduct('Headphones',999,'images/headphones.jpg')">
+               View
+            </a>
+        </div>
+
+    </div>
+
+    <div data-role="footer">
+        <a href="#cart" class="ui-btn ui-btn-b">Cart 🛒</a>
+    </div>
+</div>
+
+<!-- DETAILS PAGE -->
+<div data-role="page" id="details">
+
+    <div data-role="header">
+        <h1>Product Details</h1>
+    </div>
+
+    <div class="ui-content">
+        <img id="detail-img">
+        <h2 id="detail-name"></h2>
+        <p id="detail-desc"></p>
+        <p><b id="detail-price"></b></p>
+
+        <button onclick="addToCart()" class="ui-btn ui-btn-b">Add to Cart</button>
+    </div>
+
+    <div data-role="footer">
+        <a href="#home" class="ui-btn">Back</a>
+    </div>
+</div>
+
+<!-- CART PAGE -->
+<div data-role="page" id="cart">
+
+    <div data-role="header">
+        <h1>Your Cart</h1>
+    </div>
+
+    <div class="ui-content">
+        <ul id="cart-list" data-role="listview"></ul>
+        <h3 id="total">Total: ₹0</h3>
+    </div>
+
+    <div data-role="footer">
+        <a href="#home" class="ui-btn">Continue Shopping</a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
